@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "Property Rental & Lease Administration API",
+    "description": "Complete CRUD, business rule verification, and dashboard endpoints for Property Rental Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" }
+        },
+        {
+          "name": "Get Occupancy & Distributions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/occupancy" }
+        },
+        {
+          "name": "Get Expiring Leases (45 days)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/expiring-leases?days=45" }
+        },
+        {
+          "name": "Get Maintenance Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/maintenance-summary" }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        { "name": "List Properties", "request": { "method": "GET", "url": "{{baseUrl}}/properties" } },
+        { "name": "Get Property by ID", "request": { "method": "GET", "url": "{{baseUrl}}/properties/1" } },
+        {
+          "name": "Create Property",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-201\",\n  \"propertyName\": \"Harborview Lofts\",\n  \"propertyType\": \"Residential Apartment\",\n  \"address\": \"100 Pier Way\",\n  \"city\": \"Seattle\",\n  \"managerName\": \"Elena Vance\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/properties"
+          }
+        },
+        {
+          "name": "Update Property",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-101\",\n  \"propertyName\": \"Skyline Heights Apartments\",\n  \"propertyType\": \"Residential Apartment\",\n  \"address\": \"450 Harbor View Blvd\",\n  \"city\": \"Seattle\",\n  \"managerName\": \"Elena Vance\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/properties/1"
+          }
+        },
+        { "name": "Delete Property", "request": { "method": "DELETE", "url": "{{baseUrl}}/properties/1" } }
+      ]
+    },
+    {
+      "name": "Rental Units",
+      "item": [
+        { "name": "List All Units", "request": { "method": "GET", "url": "{{baseUrl}}/units" } },
+        { "name": "List Units by Property", "request": { "method": "GET", "url": "{{baseUrl}}/units?propertyId=1" } },
+        {
+          "name": "Create Rental Unit",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"unitNumber\": \"A-301\",\n  \"floor\": 3,\n  \"bedrooms\": 2,\n  \"monthlyRent\": 2650.00,\n  \"unitStatus\": \"VACANT\"\n}"
+            },
+            "url": "{{baseUrl}}/units"
+          }
+        },
+        { "name": "Delete Unit", "request": { "method": "DELETE", "url": "{{baseUrl}}/units/1" } }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        { "name": "List Tenants", "request": { "method": "GET", "url": "{{baseUrl}}/tenants" } },
+        { "name": "Get Tenant Leases", "request": { "method": "GET", "url": "{{baseUrl}}/tenants/1/leases" } },
+        { "name": "Get Tenant Maintenance Requests", "request": { "method": "GET", "url": "{{baseUrl}}/tenants/1/maintenance-requests" } },
+        {
+          "name": "Register Tenant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantCode\": \"TEN-2001\",\n  \"fullName\": \"Jordan Blake\",\n  \"phone\": \"+1-206-555-0188\",\n  \"email\": \"jordan.blake@example.com\",\n  \"currentAddress\": \"500 Pine St, Seattle\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/tenants"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leases",
+      "item": [
+        { "name": "List Leases", "request": { "method": "GET", "url": "{{baseUrl}}/leases" } },
+        {
+          "name": "Create Active Lease",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LSE-2026-099\",\n  \"unitId\": 6,\n  \"tenantId\": 10,\n  \"startDate\": \"2026-12-20\",\n  \"endDate\": \"2027-12-19\",\n  \"monthlyRent\": 4800.00,\n  \"depositAmount\": 9600.00,\n  \"leaseStatus\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/leases"
+          }
+        },
+        {
+          "name": "Attempt Overlapping Lease (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LSE-2026-OVERLAP\",\n  \"unitId\": 1,\n  \"tenantId\": 10,\n  \"startDate\": \"2026-06-01\",\n  \"endDate\": \"2027-05-31\",\n  \"monthlyRent\": 2400.00,\n  \"depositAmount\": 4800.00,\n  \"leaseStatus\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/leases"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Requests",
+      "item": [
+        { "name": "List Maintenance Requests", "request": { "method": "GET", "url": "{{baseUrl}}/maintenance-requests" } },
+        {
+          "name": "Create Maintenance Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 1,\n  \"tenantId\": 1,\n  \"requestDate\": \"2026-12-20\",\n  \"issueCategory\": \"Electrical\",\n  \"description\": \"Hallway dimmer switch buzzing.\",\n  \"priority\": \"MEDIUM\",\n  \"status\": \"OPEN\"\n}"
+            },
+            "url": "{{baseUrl}}/maintenance-requests"
+          }
+        }
+      ]
+    }
+  ]
+}

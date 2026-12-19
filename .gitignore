@@ -1,0 +1,23 @@
+# Backend
+backend/target/
+backend/.mvn/
+*.jar
+*.war
+*.log
+
+# Local secrets & environment overrides
+.env
+.env.local
+backend/src/main/resources/application-local.properties
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
